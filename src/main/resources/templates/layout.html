@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(title, header, content)">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${title} ?: 'BT6'">BT6</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <style>
+        body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f5f7fb}
+        .container{max-width:1100px;margin:32px auto;padding:0 16px}
+        header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+        a.button, button{background:#0ea5e9;color:#fff;border:0;border-radius:8px;padding:8px 12px;text-decoration:none;cursor:pointer}
+        table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+        th, td{padding:10px;border-bottom:1px solid #eee;text-align:left}
+        form.inline{display:flex;gap:8px;align-items:center}
+        input, select, textarea{padding:8px;border:1px solid #ccc;border-radius:6px;width:100%}
+        .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h2 th:text="${header} ?: 'Quản trị'">Quản trị</h2>
+        <nav>
+            <a class="button" href="/ui/categories">Categories</a>
+            <!-- sau thêm: Users, Videos -->
+        </nav>
+    </header>
+
+    <!-- chỗ render nội dung con -->
+    <div th:insert="${content}"></div>
+</div>
+</body>
+</html>

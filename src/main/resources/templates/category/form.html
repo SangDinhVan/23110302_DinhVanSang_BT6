@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(${category.id} != null ? 'Sửa Category' : 'Thêm Category',
+                                     ${category.id} != null ? 'Sửa Category' : 'Thêm Category',
+                                     ~{::content})}">
+<body>
+<div th:fragment="content" class="card">
+    <form th:action="@{${category.id} != null ? '/ui/categories/' + ${category.id} : '/ui/categories'}"
+          method="post" th:object="${category}">
+        <div class="row">
+            <div>
+                <label>Tên</label>
+                <input type="text" th:field="*{name}" placeholder="Tên category"/>
+                <div th:if="${#fields.hasErrors('name')}" th:errors="*{name}" style="color:#b91c1c"></div>
+            </div>
+            <div>
+                <label>Người tạo</label>
+                <select th:field="*{createdBy}">
+                    <option th:value="${null}">-- Không chọn --</option>
+                    <option th:each="u : ${users}" th:value="${u}" th:text="${u.username}">user</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="margin-top:12px">
+            <label>Mô tả</label>
+            <textarea th:field="*{description}" rows="3" placeholder="Mô tả ngắn"></textarea>
+        </div>
+
+        <div style="margin-top:16px; display:flex; gap:8px">
+            <button type="submit" th:text="${category.id} != null ? 'Cập nhật' : 'Tạo mới'">Lưu</button>
+            <a class="button" th:href="@{/ui/categories}" style="background:#64748b">Huỷ</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

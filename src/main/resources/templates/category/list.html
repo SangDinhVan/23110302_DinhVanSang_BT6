@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout('Categories','Categories', ~{::content})}">
+<body>
+<div th:fragment="content">
+    <div class="card" style="margin-bottom:12px">
+        <form class="inline" method="get" th:action="@{/ui/categories}">
+            <input type="text" name="q" th:value="${q}" placeholder="Tìm theo tên/mô tả/người tạo"/>
+            <button type="submit">Tìm</button>
+            <a class="button" th:href="@{/ui/categories/new}">+ Thêm Category</a>
+        </form>
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th><th>Tên</th><th>Mô tả</th><th>Người tạo</th><th>Tạo lúc</th><th>Hành động</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="c : ${page.content}">
+            <td th:text="${c.id}">1</td>
+            <td th:text="${c.name}">Phones</td>
+            <td th:text="${c.description}">Smart phones</td>
+            <td th:text="${c.createdBy != null ? c.createdBy.username : '-'}">admin</td>
+            <td th:text="${#temporals.format(c.createdAt, 'dd/MM/yyyy HH:mm')}">...</td>
+            <td>
+                <a class="button" th:href="@{'/ui/categories/' + ${c.id} + '/edit'}">Sửa</a>
+                <form th:action="@{'/ui/categories/' + ${c.id} + '/delete'}" method="post" style="display:inline">
+                    <button type="submit" onclick="return confirm('Xoá?')">Xoá</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div style="margin-top:12px; display:flex; gap:8px; align-items:center">
+        <span th:text="'Trang ' + ${page.number + 1} + ' / ' + ${page.totalPages}">Trang</span>
+        <a class="button" th:if="${!page.first}"
+           th:href="@{/ui/categories(page=${page.number - 1}, size=${page.size}, q=${q})}">« Trước</a>
+        <a class="button" th:if="${!page.last}"
+           th:href="@{/ui/categories(page=${page.number + 1}, size=${page.size}, q=${q})}">Sau »</a>
+    </div>
+</div>
+</body>
+</html>
